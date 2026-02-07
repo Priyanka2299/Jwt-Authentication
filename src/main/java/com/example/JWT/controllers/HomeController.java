@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -21,4 +22,11 @@ public class HomeController {
         System.out.println("Getting Users");
         return this.userService.getUsers();
     }
+    //Get current user -> if a user is logged in currently, it will be the current user
+
+    @GetMapping("/current-user")
+    public String getLoggedInUser(Principal principal){         //principal subject/user who is logged in
+        return principal.getName();
+    }
+
 }
